@@ -4,7 +4,7 @@
  */
 
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, Check, SquarePlay, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, Sparkles, SquarePlay, Timer, X } from 'lucide-react';
 import lp2Image from '../LP2-1.png';
 import tokuten1Image from '../tokuten1.png';
 import tokuten2Image from '../tokuten2.png';
@@ -58,12 +58,20 @@ const BONUS_ITEMS = [
     body: '【コピペでOK】あなた専用の『勝ち筋』をAIが自動作成！秘密のAI指示書',
     image: tokuten3Image,
     imageWidthClass: 'w-40 sm:w-60 md:w-64 lg:w-[280px] ml-4 sm:ml-10 md:ml-14',
+    iconType: 'ai' as const,
+    description:
+      'あなたの「得意なショット」や\n「苦手なショット」を、この指示書通りに\nコピペしてAI（ChatGPT・Gemini）に入力するだけ。\n\n今の技術のまま勝率を跳ね上げる\n「具体的な配球パターン」を\nAIが瞬時に弾き出してくれます。',
+    highlight: '今の技術のまま勝率を跳ね上げる',
   },
   {
     prefix: '特典4',
     body: '【迷いが消える】ダブルスで勝つための『試合前3分チェックリスト』',
     image: tokuten4Image,
-    imageWidthClass: 'w-full sm:w-[82%] md:w-[520px] lg:w-[600px]',
+    imageWidthClass: 'w-[52%] sm:w-[58%] md:w-[520px] lg:w-[600px]',
+    iconType: 'timer' as const,
+    description:
+      '試合前にペアと3分間確認するだけで\n「いつポーチに出るか迷う」\n「センターのお見合いしてしまう」\nなど、ダブルス特有の悩みが一気に\n解消されていきます。',
+    highlight: 'ダブルス特有の悩みが一気に\n解消されていきます。',
   },
 ] as const;
 
@@ -345,6 +353,18 @@ export default function App() {
                             <SquarePlay
                               aria-hidden="true"
                               className="w-9 h-9 sm:w-11 sm:h-11 text-[#D70015] stroke-[1.75]"
+                            />
+                          )}
+                          {'iconType' in bonus && bonus.iconType === 'ai' && (
+                            <Sparkles
+                              aria-hidden="true"
+                              className="w-9 h-9 sm:w-11 sm:h-11 text-[#0071E3] stroke-[1.75]"
+                            />
+                          )}
+                          {'iconType' in bonus && bonus.iconType === 'timer' && (
+                            <Timer
+                              aria-hidden="true"
+                              className="w-9 h-9 sm:w-11 sm:h-11 text-[#D95D00] stroke-[1.75]"
                             />
                           )}
                           <div className="space-y-3 sm:space-y-4 text-xs sm:text-sm md:text-[15px] font-normal text-[#6E6E73] leading-[1.8]">
