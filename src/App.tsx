@@ -10,6 +10,8 @@ import tokuten1Image from '../tokuten1.png';
 import tokuten2Image from '../tokuten2.png';
 import tokuten3Image from '../tokuten3.png';
 import tokuten4Image from '../tokuten4.png';
+import victoryImage from '../Victory.jpg';
+import profileImage from '../profile.png';
 
 type FooterLinkKey =
   | 'privacy'
@@ -67,7 +69,7 @@ const BONUS_ITEMS = [
     prefix: '特典4',
     body: '【迷いが消える】ダブルスで勝つための『試合前3分チェックリスト』',
     image: tokuten4Image,
-    imageWidthClass: 'w-[52%] sm:w-[58%] md:w-[520px] lg:w-[600px]',
+    imageWidthClass: 'w-[46%] sm:w-[52%] md:w-[440px] lg:w-[500px]',
     iconType: 'timer' as const,
     description:
       '試合前にペアと3分間確認するだけで\n「いつポーチに出るか迷う」\n「センターのお見合いしてしまう」\nなど、ダブルス特有の悩みが一気に\n解消されていきます。',
@@ -107,9 +109,10 @@ const ACHIEVEMENTS = [
 interface OptInFormProps {
   id: string;
   inputRef?: React.RefObject<HTMLInputElement | null>;
+  variant?: 'default' | 'white';
 }
 
-function OptInForm({ id, inputRef }: OptInFormProps) {
+function OptInForm({ id, inputRef, variant = 'default' }: OptInFormProps) {
   const [email, setEmail] = useState('');
   const [error, setError] = useState(false);
   const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
@@ -132,7 +135,9 @@ function OptInForm({ id, inputRef }: OptInFormProps) {
       <div
         role="status"
         aria-live="polite"
-        className="w-full bg-[#F5F5F7] rounded-[24px] px-6 py-5 sm:px-8 sm:py-6 flex items-center justify-between gap-4"
+        className={`w-full rounded-[24px] px-6 py-5 sm:px-8 sm:py-6 flex items-center justify-between gap-4 ${
+          variant === 'white' ? 'bg-white border border-[#E5E5EA]' : 'bg-[#F5F5F7]'
+        }`}
       >
         <div className="flex items-center gap-3.5 min-w-0">
           <span className="w-9 h-9 rounded-full bg-[#0071E3] text-white flex items-center justify-center shrink-0">
@@ -157,8 +162,12 @@ function OptInForm({ id, inputRef }: OptInFormProps) {
   return (
     <form onSubmit={handleSubmit} noValidate className="w-full">
       <div
-        className={`flex items-center bg-[#F5F5F7] rounded-full p-2 pl-6 sm:pl-7 transition-shadow duration-150 focus-within:ring-2 ${
-          error ? 'ring-2 ring-[#FF3B30] focus-within:ring-[#FF3B30]' : 'focus-within:ring-[#0071E3]'
+        className={`flex items-center rounded-full p-2 pl-6 sm:pl-7 border transition-shadow duration-150 focus-within:ring-2 focus-within:border-transparent ${
+          variant === 'white' ? 'bg-white' : 'bg-[#F5F5F7]'
+        } ${
+          error
+            ? 'border-transparent ring-2 ring-[#FF3B30] focus-within:ring-[#FF3B30]'
+            : 'border-[#E5E5EA] focus-within:ring-[#0071E3]'
         }`}
       >
         <label htmlFor={id} className="sr-only">
@@ -217,65 +226,80 @@ export default function App() {
     <div className="min-h-screen bg-white text-[#1D1D1F]">
       <main>
         {/* 1. Hero Section */}
-        <section className="pt-20 pb-24 sm:pt-28 sm:pb-36 md:pt-36 md:pb-44 px-6">
-          <div className="max-w-[980px] mx-auto text-center">
-            <p className="text-base sm:text-xl font-semibold text-black tracking-tight">
+        <section className="pt-4 pb-12 sm:pt-6 sm:pb-16 md:pt-8 md:pb-20 px-6">
+          <div className="max-w-[1040px] mx-auto text-center">
+            <p className="text-xl sm:text-2xl md:text-[32px] font-bold text-black tracking-tight text-balance underline decoration-2 underline-offset-8 decoration-black">
               本気で試合に勝ちたい40代以上のあなたへ
             </p>
 
-            <p className="mt-8 sm:mt-10 text-sm sm:text-base font-medium text-black tracking-tight">
-              ✔︎ 実績なし　✔︎ キャリアなし　✔︎ 練習時間なし
+            <p className="mt-12 sm:mt-16 text-2xl sm:text-3xl md:text-[34px] font-black text-black tracking-tight">
+              <span className="whitespace-nowrap"><span className="text-[#D70015]">✔︎</span> 実績なし</span>　<span className="whitespace-nowrap"><span className="text-[#D70015]">✔︎</span> キャリアなし</span>　<span className="whitespace-nowrap"><span className="text-[#D70015]">✔︎</span> 練習時間なし</span>
             </p>
 
-            <p className="mt-4 sm:mt-5 text-2xl sm:text-3xl md:text-4xl font-bold text-black tracking-[-0.025em] leading-[1.2] text-balance">
+            <p className="mt-2 sm:mt-2.5 text-lg sm:text-xl md:text-2xl font-medium text-black tracking-[-0.015em] leading-[1.3] text-balance">
               「今の技術のまま」テニスエリートに勝つ
             </p>
 
-            <div className="mt-16 sm:mt-24 space-y-3 sm:space-y-4">
-              <p className="text-lg sm:text-2xl font-semibold text-black tracking-tight">
+            <div className="mt-8 sm:mt-12 space-y-0.5 sm:space-y-1">
+              <p className="text-2xl sm:text-4xl md:text-[42px] font-black text-black tracking-[-0.025em] leading-tight">
                 県大会1回戦負け
               </p>
-              <p className="text-xl sm:text-2xl font-medium text-black" aria-hidden="true">
+              <p className="text-3xl sm:text-4xl md:text-[44px] font-bold text-black leading-[0.85]" aria-hidden="true">
                 ↓
               </p>
-              <p className="text-3xl sm:text-5xl md:text-[56px] font-black text-black tracking-[-0.03em] leading-[1.12] tabular-nums text-balance">
-                5年で優勝19回を実現した
+              <p className="text-2xl sm:text-4xl md:text-[42px] font-black text-black tracking-[-0.025em] leading-tight tabular-nums text-balance">
+                5年で<span className="text-[#D70015] text-[29px] sm:text-[42px] md:text-[50px] mx-[0.04em]">優勝19回</span>を実現した
               </p>
             </div>
 
             <div className="mt-12 sm:mt-16">
-              <h1 className="text-4xl sm:text-7xl md:text-[84px] font-black text-black tracking-[-0.04em] leading-[1.06] text-balance">
+              <h1 className="text-[42px] sm:text-[68px] md:text-[82px] lg:text-[102px] font-black text-black [-webkit-text-stroke:0.015em_#000] tracking-[-0.04em] leading-[1.06] text-balance">
                 大人のテニスIQ戦略
               </h1>
-              <p className="mt-5 sm:mt-7 text-xl sm:text-3xl md:text-[34px] font-bold text-black tracking-[-0.02em]">
+              <p className="mt-5 sm:mt-7 text-[26px] sm:text-[38px] md:text-[46px] lg:text-[52px] font-extrabold text-black tracking-[-0.02em] leading-tight">
                 【無料】動画プログラム
               </p>
             </div>
 
-            <div className="mt-12 sm:mt-16 space-y-2 text-sm sm:text-base font-semibold text-black">
-              <p>期間限定公開</p>
-              <p>
-                〇月〇日（〇）まで
-                <br />
-                4大特典プレゼント中
+            <div className="mt-12 sm:mt-16 space-y-2.5 sm:space-y-3 text-xl sm:text-2xl md:text-[28px] font-bold text-black leading-snug">
+              <p className="text-2xl sm:text-[32px] md:text-[36px] font-extrabold leading-none">
+                <span className="relative inline-block px-1 leading-none">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-x-6 sm:-inset-x-9 -inset-y-2 sm:-inset-y-2.5 z-0 -rotate-[1deg]"
+                  >
+                    <svg viewBox="0 0 300 44" preserveAspectRatio="none" className="w-full h-full">
+                      <path
+                        d="M8 10.5 C 62 3.8, 148 2.2, 224 4.8 C 258 6.0, 278 3.2, 296 2.0 L 289 39.8 C 232 37.2, 146 42.0, 68 40.4 C 32 39.6, 14 41.4, 2 38.2 Z"
+                        fill="#FFFF00"
+                      />
+                    </svg>
+                  </span>
+                  <span className="relative z-10">期間限定公開</span>
+                </span>
+              </p>
+              <p className="text-base sm:text-2xl md:text-[28px] whitespace-nowrap">
+                〇月〇日（〇）まで4大特典プレゼント中
               </p>
             </div>
 
-            <div className="mt-14 sm:mt-20 max-w-[560px] mx-auto">
+            <div className="mt-14 sm:mt-20 max-w-[780px] mx-auto bg-[#F5F5F7] rounded-[28px] sm:rounded-[32px] border border-[#D2D2D7] px-5 py-10 sm:px-10 sm:py-14">
               <button
                 type="button"
                 onClick={() => heroInputRef.current?.focus()}
-                className="text-base sm:text-lg font-bold text-black hover:text-[#0071E3] transition-colors mb-5 inline-block cursor-pointer"
+                className="text-lg sm:text-2xl md:text-[26px] font-bold tracking-tight text-black hover:text-[#0071E3] transition-colors mb-6 inline-block cursor-pointer"
               >
                 ＼今すぐ無料動画プログラムと4大特典を受け取る／
               </button>
-              <OptInForm id="email-hero" inputRef={heroInputRef} />
+              <div className="max-w-[660px] mx-auto">
+                <OptInForm id="email-hero" inputRef={heroInputRef} variant="white" />
+              </div>
             </div>
           </div>
         </section>
 
         {/* 2. Curriculum Section */}
-        <section className="py-24 sm:py-36 md:py-44 px-6">
+        <section className="py-12 sm:py-16 md:py-20 px-6">
           <div className="max-w-[980px] mx-auto">
             <h2 className="text-3xl sm:text-5xl md:text-[64px] font-black text-black tracking-[-0.035em] leading-[1.1]">
               無料動画プログラムで
@@ -309,7 +333,7 @@ export default function App() {
         </section>
 
         {/* 3. Bonuses & Middle CTA Section */}
-        <section className="py-24 sm:py-36 md:py-44 px-6">
+        <section className="py-12 sm:py-16 md:py-20 px-6">
           <div className="max-w-[980px] mx-auto">
             <h2 className="text-3xl sm:text-5xl md:text-[56px] font-black text-black tracking-[-0.035em] leading-[1.14]">
               〇月〇日（〇）まで
@@ -395,26 +419,28 @@ export default function App() {
               ))}
             </div>
 
-            <div className="mt-24 sm:mt-36 max-w-[680px] mx-auto text-center">
-              <p className="text-base sm:text-xl font-semibold text-black tracking-tight tabular-nums">
+            <div className="mt-24 sm:mt-32 max-w-[780px] mx-auto bg-[#F5F5F7] rounded-[28px] sm:rounded-[32px] border border-[#D2D2D7] px-5 py-10 sm:px-10 sm:py-14 text-center">
+              <p className="text-[17px] sm:text-2xl md:text-[28px] font-semibold text-black tracking-tight tabular-nums">
                 県大会1回戦負け→5年で優勝19回を実現した
               </p>
               <button
                 type="button"
                 onClick={() => middleInputRef.current?.focus()}
-                className="mt-4 text-3xl sm:text-5xl font-black text-black tracking-[-0.03em] leading-[1.15] hover:text-[#0071E3] transition-colors cursor-pointer text-balance"
+                className="mt-4 text-[34px] sm:text-[52px] md:text-[60px] font-black text-black tracking-[-0.03em] leading-[1.15] hover:text-[#0071E3] transition-colors cursor-pointer"
               >
-                動画プログラムを“無料で”受け取る
+                動画プログラムを
+                <br />
+                “無料で”受け取る
               </button>
-              <div className="mt-10 sm:mt-12 max-w-[540px] mx-auto">
-                <OptInForm id="email-middle" inputRef={middleInputRef} />
+              <div className="mt-8 sm:mt-10 max-w-[660px] mx-auto">
+                <OptInForm id="email-middle" inputRef={middleInputRef} variant="white" />
               </div>
             </div>
           </div>
         </section>
 
         {/* 4. Instructor Profile Section */}
-        <section className="py-24 sm:py-36 md:py-44 px-6">
+        <section className="py-12 sm:py-16 md:py-20 px-6">
           <div className="max-w-[980px] mx-auto">
             <p className="text-sm sm:text-base font-bold text-black tracking-wide">
               講師プロフィール
@@ -423,26 +449,47 @@ export default function App() {
               長谷川 誠（49歳）
             </h2>
 
-            <div className="mt-12 sm:mt-16 bg-[#F5F5F7] rounded-[28px] sm:rounded-[32px] p-8 sm:p-14 md:p-16 space-y-7 sm:space-y-8">
-              <p className="text-lg sm:text-xl md:text-2xl font-bold text-[#1D1D1F] leading-[1.65] tracking-[-0.015em]">
-                軟式上がり・片手バックハンド・社会人になってからは「週1練習」の、どこにでもいる普通のおじさんプレーヤー。
-              </p>
-              <p className="text-base sm:text-lg text-[#424245] leading-[1.85]">
-                2019年の県シングルス1回戦、前年チャンピオンのテニスコーチ相手に、ギャラリーの前で惨めなボロ負けをしたことをきっかけに、見栄やプライドを捨てて【テニスIQ】を徹底的に磨く。
-              </p>
-              <p className="text-base sm:text-lg text-[#424245] leading-[1.85]">
-                その結果、プレースタイルを変えたり、新しい技術を身につけたりすることなく、相手のミスを引き出す「大人のズルい戦い方」だけで、44歳を過ぎてから急にベテランの県チャンピオンに。
-              </p>
+            <div className="mt-10 sm:mt-14 bg-white flex flex-col sm:flex-row items-center sm:items-start md:items-center gap-6 sm:gap-6 md:gap-8">
+              <div className="flex-1 space-y-7 sm:space-y-8">
+                <p className="text-lg sm:text-xl md:text-2xl font-bold text-[#1D1D1F] leading-[1.65] tracking-[-0.015em]">
+                  軟式上がり・片手バックハンド・社会人になってからは
+                  <br />
+                  「週1練習」の、どこにでもいる普通のおじさんプレーヤー。
+                </p>
+                <p className="text-base sm:text-lg text-[#424245] leading-[1.85]">
+                  2019年の県シングルス1回戦、前年チャンピオンのテニスコーチ相手に、ギャラリーの前で惨めなボロ負けをしたことをきっかけに、見栄やプライドを捨てて【テニスIQ】を徹底的に磨く。
+                </p>
+                <p className="text-base sm:text-lg text-[#424245] leading-[1.85]">
+                  その結果、プレースタイルを変えたり、新しい技術を身につけたりすることなく、相手のミスを引き出す「大人のズルい戦い方」だけで、44歳を過ぎてから急にベテランの県チャンピオンに。
+                </p>
+              </div>
+              <div className="w-60 sm:w-[230px] md:w-[280px] lg:w-[310px] shrink-0">
+                <img
+                  src={profileImage}
+                  alt="長谷川 誠（49歳）"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto block"
+                />
+              </div>
             </div>
           </div>
         </section>
 
         {/* 5. Track Record Section */}
-        <section className="py-24 sm:py-36 md:py-44 px-6">
+        <section className="py-12 sm:py-16 md:py-20 px-6">
           <div className="max-w-[980px] mx-auto">
             <h2 className="text-3xl sm:text-5xl md:text-[64px] font-black text-black tracking-[-0.035em] leading-[1.1]">
               これまでの実績
             </h2>
+
+            <div className="mt-10 sm:mt-14">
+              <img
+                src={victoryImage}
+                alt="これまでの実績"
+                referrerPolicy="no-referrer"
+                className="w-full h-auto block rounded-[20px] sm:rounded-[24px]"
+              />
+            </div>
 
             <div className="mt-12 sm:mt-16 space-y-3">
               <p className="text-base sm:text-xl font-bold text-[#6E6E73] tabular-nums">
@@ -473,20 +520,22 @@ export default function App() {
         </section>
 
         {/* 6. Final CTA Section */}
-        <section className="py-24 sm:py-36 md:py-44 px-6">
-          <div className="max-w-[680px] mx-auto text-center">
-            <p className="text-base sm:text-xl font-semibold text-black tracking-tight tabular-nums">
+        <section className="pt-12 pb-24 sm:pt-16 sm:pb-36 md:pt-20 md:pb-44 px-6">
+          <div className="max-w-[780px] mx-auto bg-[#F5F5F7] rounded-[28px] sm:rounded-[32px] border border-[#D2D2D7] px-5 py-10 sm:px-10 sm:py-14 text-center">
+            <p className="text-[17px] sm:text-2xl md:text-[28px] font-semibold text-black tracking-tight tabular-nums">
               県大会1回戦負け→5年で優勝19回を実現した
             </p>
             <button
               type="button"
               onClick={() => bottomInputRef.current?.focus()}
-              className="mt-4 text-3xl sm:text-5xl font-black text-black tracking-[-0.03em] leading-[1.15] hover:text-[#0071E3] transition-colors cursor-pointer text-balance"
+              className="mt-4 text-[34px] sm:text-[52px] md:text-[60px] font-black text-black tracking-[-0.03em] leading-[1.15] hover:text-[#0071E3] transition-colors cursor-pointer"
             >
-              動画プログラムを“無料で”受け取る
+              動画プログラムを
+              <br />
+              “無料で”受け取る
             </button>
-            <div className="mt-10 sm:mt-12 max-w-[540px] mx-auto">
-              <OptInForm id="email-bottom" inputRef={bottomInputRef} />
+            <div className="mt-8 sm:mt-10 max-w-[660px] mx-auto">
+              <OptInForm id="email-bottom" inputRef={bottomInputRef} variant="white" />
             </div>
           </div>
         </section>
