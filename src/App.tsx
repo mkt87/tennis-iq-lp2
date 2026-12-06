@@ -5,7 +5,8 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, BookOpen, Check, Sparkles, SquarePlay, Timer, X } from 'lucide-react';
-import lp2Image from '../LP2-1.png';
+import heroProgramImage from '../LP2-1.png';
+import lp2Image from '../LP2-2.jpeg';
 import tokuten1Image from '../tokuten1.png';
 import tokuten2Image from '../tokuten2.png';
 import tokuten3Image from '../tokuten3.png';
@@ -236,8 +237,10 @@ export default function App() {
               <span className="whitespace-nowrap"><span className="text-[#D70015]">✔︎</span> 実績なし</span>　<span className="whitespace-nowrap"><span className="text-[#D70015]">✔︎</span> キャリアなし</span>　<span className="whitespace-nowrap"><span className="text-[#D70015]">✔︎</span> 練習時間なし</span>
             </p>
 
-            <p className="mt-2 sm:mt-2.5 text-lg sm:text-xl md:text-2xl font-medium text-black tracking-[-0.015em] leading-[1.3] text-balance">
-              「今の技術のまま」テニスエリートに勝つ
+            <p className="mt-2 sm:mt-2.5 text-lg sm:text-xl md:text-2xl font-medium text-black tracking-[-0.015em] leading-[1.3]">
+              「今の技術のまま」
+              <br className="sm:hidden" />
+              テニスエリートに勝つ
             </p>
 
             <div className="mt-8 sm:mt-12 space-y-0.5 sm:space-y-1">
@@ -253,12 +256,23 @@ export default function App() {
             </div>
 
             <div className="mt-12 sm:mt-16">
-              <h1 className="text-[42px] sm:text-[68px] md:text-[82px] lg:text-[102px] font-black text-black [-webkit-text-stroke:0.015em_#000] tracking-[-0.04em] leading-[1.06] text-balance">
-                大人のテニスIQ戦略
+              <h1 className="text-[42px] sm:text-[68px] md:text-[82px] lg:text-[102px] font-black text-black [-webkit-text-stroke:0.015em_#000] tracking-[-0.04em] leading-[1.06]">
+                大人の
+                <br className="sm:hidden" />
+                テニスIQ戦略
               </h1>
               <p className="mt-5 sm:mt-7 text-[26px] sm:text-[38px] md:text-[46px] lg:text-[52px] font-extrabold text-black tracking-[-0.02em] leading-tight">
                 【無料】動画プログラム
               </p>
+            </div>
+
+            <div className="mt-10 sm:mt-14 max-w-[780px] mx-auto">
+              <img
+                src={heroProgramImage}
+                alt="大人のテニスIQ戦略【無料】動画プログラム"
+                referrerPolicy="no-referrer"
+                className="w-full h-auto block"
+              />
             </div>
 
             <div className="mt-12 sm:mt-16 space-y-2.5 sm:space-y-3 text-xl sm:text-2xl md:text-[28px] font-bold text-black leading-snug">
@@ -287,7 +301,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => heroInputRef.current?.focus()}
-                className="text-lg sm:text-2xl md:text-[26px] font-bold tracking-tight text-black hover:text-[#0071E3] transition-colors mb-6 inline-block cursor-pointer"
+                className="text-[3.1vw] sm:text-2xl md:text-[26px] font-bold tracking-tighter sm:tracking-tight whitespace-nowrap text-black hover:text-[#0071E3] transition-colors mb-6 inline-block cursor-pointer"
               >
                 ＼今すぐ無料動画プログラムと4大特典を受け取る／
               </button>
@@ -312,7 +326,7 @@ export default function App() {
                 src={lp2Image}
                 alt="無料動画プログラムで手に入るもの"
                 referrerPolicy="no-referrer"
-                className="w-full h-auto block"
+                className="w-full h-auto block rounded-[20px] sm:rounded-[24px]"
               />
             </div>
 
